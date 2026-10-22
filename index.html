@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chetan Aditya Dasari</title>
+<meta name="description" content="Portfolio of Chetan Aditya Dasari, Full Stack Engineer in Hyderabad building enterprise B2B platforms with SAP UI5, JavaScript, Java and Spring Boot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: full-bleed colour bands (race-livery energy: ultramarine hero, coloured stat tiles, a chequered-flag project card),
+   with calm reading sections between them. Each band's inner wrapper carries the side gutter. */
+:root{
+  --bg:#F5F5FB; --surface:#FFFFFF; --ink:#13132A; --muted:#55566F; --line:#DCDCEA;
+  --blue:#2E31E0; --blue-deep:#1E20A8; --amber:#FFB627; --coral:#FF5A4E; --mint:#14BF9E; --violet:#8A5CF5;
+  --on-color:#FFFFFF; --on-amber:#1D1400; --tint-blue:#E6E7FF; --tint-coral:#FFE6E3; --tint-mint:#DDF7F1; --tint-violet:#EEE7FF; --tint-amber:#FFF2D6;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D0D1B; --surface:#17172B; --ink:#EEEEF8; --muted:#A4A5BE; --line:#2B2B47;
+    --blue:#4347FF; --blue-deep:#1A1C7A; --tint-blue:#1E2050; --tint-coral:#3A1C22; --tint-mint:#0F3530; --tint-violet:#2A1F4D; --tint-amber:#3A2C0D;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D0D1B; --surface:#17172B; --ink:#EEEEF8; --muted:#A4A5BE; --line:#2B2B47;
+  --blue:#4347FF; --blue-deep:#1A1C7A; --tint-blue:#1E2050; --tint-coral:#3A1C22; --tint-mint:#0F3530; --tint-violet:#2A1F4D; --tint-amber:#3A2C0D;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0}
+img{max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.inner{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.05}
+p{margin:0}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+ul.clean{list-style:none;margin:0;padding:0}
+
+/* ---------- hero band ---------- */
+.hero{background:var(--blue);color:var(--on-color);position:relative;overflow:hidden;isolation:isolate}
+.hero .inner{padding-block:22px 72px}
+.hero nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.hero nav .mark{font-family:var(--display);font-weight:800;font-size:19px;text-decoration:none}
+.hero nav ul{display:flex;gap:20px;flex-wrap:wrap}
+.hero nav ul a{text-decoration:none;font-weight:500;font-size:14px;opacity:.85}
+.hero nav ul a:hover{opacity:1}
+.glow{position:absolute;z-index:-1;width:560px;max-width:100%;aspect-ratio:1;right:-120px;top:-140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,182,39,.75) 0%,rgba(255,182,39,.18) 38%,transparent 66%);pointer-events:none}
+.stripes{position:absolute;z-index:-1;right:0;bottom:0;display:flex;flex-direction:column;gap:10px;width:46%;pointer-events:none}
+.stripes span{height:14px;border-radius:14px 0 0 14px;animation:sweep .9s cubic-bezier(.2,.8,.2,1) both}
+.stripes span:nth-child(1){background:var(--amber);width:100%;animation-delay:.05s}
+.stripes span:nth-child(2){background:var(--coral);width:78%;margin-left:auto;animation-delay:.15s}
+.stripes span:nth-child(3){background:var(--mint);width:58%;margin-left:auto;animation-delay:.25s}
+@keyframes sweep{from{transform:translateX(70%)}to{transform:translateX(0)}}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:64px;padding:7px 14px 7px 10px;border-radius:999px;
+  background:rgba(255,255,255,.14);font-size:14px;font-weight:500}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(255,182,39,.35)}
+.hero h1{font-size:clamp(46px,9vw,104px);font-weight:800;letter-spacing:-.03em;margin-top:22px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .role{font-family:var(--display);font-size:clamp(20px,2.8vw,30px);font-weight:500;margin-top:18px;max-width:28ch}
+.hero .lede{max-width:56ch;margin-top:16px;opacity:.88}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font:600 15px var(--body);text-decoration:none;
+  border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.btn.solid{background:var(--amber);color:var(--on-amber);border-color:var(--amber)}
+.btn:hover{transform:translateY(-1px)}
+.spec{font-family:var(--mono);font-size:13px;margin-top:28px;opacity:.75}
+
+/* ---------- stat tiles ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-36px;position:relative}
+.stat{border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.stat strong{font-family:var(--display);font-size:clamp(30px,4.2vw,44px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.stat span{font-size:14px;line-height:1.4}
+.s1{background:var(--amber);color:var(--on-amber)}
+.s2{background:var(--coral);color:var(--on-color)}
+.s3{background:var(--mint);color:#062520}
+.s4{background:var(--violet);color:var(--on-color)}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- sections ---------- */
+section{padding-block:84px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+.head h2{font-size:clamp(30px,4.6vw,46px);font-weight:800;letter-spacing:-.02em}
+.head .label{color:var(--muted)}
+
+/* case studies */
+.cases{display:grid;gap:22px}
+.cs{border-radius:26px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(22px,4vw,44px);scroll-margin-top:16px}
+.cs.k1{background:var(--tint-coral);--k:var(--coral)}
+.cs.k2{background:var(--tint-blue);--k:var(--blue)}
+.cs.k3{background:var(--tint-amber);--k:#C98400}
+.cs.k4{background:var(--tint-mint);--k:#0E9A80}
+.cs aside{display:flex;flex-direction:column;gap:14px;align-self:start;min-width:0}
+.cs aside .label{color:var(--muted)}
+.cs aside h3{font-size:clamp(24px,3vw,30px);font-weight:800}
+.metric{font-family:var(--display);font-size:20px;font-weight:800;color:var(--k);padding-top:12px;border-top:3px solid var(--k)}
+.cs aside .chips li{background:var(--surface);border:1px solid var(--line)}
+.cs .body{display:flex;flex-direction:column;gap:22px;min-width:0}
+.cs .body > div{max-width:66ch}
+.cs h4{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--k);margin:0 0 8px}
+.cs .body p + ul{margin-top:10px}
+.cs .body ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.cs .body li::marker{color:var(--k)}
+.cs .body strong{font-weight:600}
+.cs .lesson{background:var(--surface);border-radius:16px;padding:18px 20px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cs.k3{--k:var(--amber)} :root:not([data-theme="light"]) .cs.k4{--k:var(--mint)}}
+:root[data-theme="dark"] .cs.k3{--k:var(--amber)} :root[data-theme="dark"] .cs.k4{--k:var(--mint)}
+@media (max-width:780px){.cs{grid-template-columns:1fr}}
+
+/* experience */
+.job{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:2px solid var(--line)}
+.job .when{display:flex;flex-direction:column;gap:10px}
+.job .when .label{color:var(--muted)}
+.pill{align-self:flex-start;font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:999px;background:var(--tint-violet);color:var(--ink)}
+.job h3{font-size:24px;font-weight:800}
+.job .org{color:var(--muted);margin-top:4px}
+.job h4{margin:22px 0 10px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--blue)}
+.job ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.job li::marker{color:var(--coral)}
+.job li strong{font-weight:600}
+@media (max-width:720px){.job{grid-template-columns:1fr;gap:10px}}
+
+/* projects */
+.projects{display:grid;grid-template-columns:1.45fr 1fr;gap:20px}
+.proj{border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:14px;min-width:0;position:relative;overflow:hidden}
+.proj.sp{background:var(--coral);color:var(--on-color)}
+.proj.tt{background:var(--tint-mint)}
+.proj h3{font-size:clamp(28px,3.6vw,38px);font-weight:800}
+.chequer{position:absolute;top:0;right:0;width:150px;height:60px;max-width:40%;opacity:.9;
+  background:conic-gradient(#fff 25%,#13132A 0 50%,#fff 0 75%,#13132A 0) 0 0/20px 20px;
+  -webkit-mask:linear-gradient(to left,#000 30%,transparent);mask:linear-gradient(to left,#000 30%,transparent)}
+.sports{display:flex;gap:8px;flex-wrap:wrap}
+.sports span{font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{font-family:var(--mono);font-size:12.5px;padding:5px 11px;border-radius:8px}
+.proj.sp .chips li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
+.proj.tt .chips li{background:var(--surface);border:1px solid var(--line)}
+.proj .foot{margin-top:auto;padding-top:6px;font-weight:600}
+.proj .foot a{text-decoration:underline}
+.proj .note{font-size:14px;opacity:.85}
+@media (max-width:780px){.projects{grid-template-columns:1fr}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sk{border-radius:18px;padding:22px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.sk h3{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.sk h3 i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.sk .chips li{background:var(--bg);border:1px solid var(--line)}
+@media (max-width:780px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.skills{grid-template-columns:1fr}}
+
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.about .story{border-radius:22px;padding:30px;background:var(--tint-amber);display:flex;flex-direction:column;gap:14px;min-width:0}
+.about .story p{max-width:60ch}
+.side{display:grid;gap:20px;min-width:0}
+.card{border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:8px}
+.card.award{background:var(--violet);color:var(--on-color)}
+.card.edu{background:var(--surface);border:1px solid var(--line)}
+.card h3{font-size:22px;font-weight:800}
+.card p{opacity:.88}
+.off{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.off span{padding:6px 12px;border-radius:999px;font-weight:600;font-size:14px;background:var(--surface);border:1px solid var(--line)}
+@media (max-width:780px){.about{grid-template-columns:1fr}}
+
+/* contact band */
+.contact{margin-top:96px;background:var(--ink);color:var(--bg)}
+.contact .inner{padding-block:80px 40px}
+.contact h2{font-size:clamp(36px,6.4vw,68px);font-weight:800;letter-spacing:-.025em;max-width:15ch}
+.contact h2 em{font-style:normal;color:var(--amber)}
+.mailrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:30px}
+.mail{font-family:var(--mono);font-size:clamp(15px,2.6vw,22px);user-select:all;overflow-wrap:anywhere}
+#copyStatus{min-height:1.4em;margin-top:10px;font-size:14px;opacity:.8}
+.contact .cta{margin-top:14px}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:64px;padding-top:20px;border-top:1px solid rgba(128,128,160,.35);font-size:13px;opacity:.7}
+
+@media (prefers-reduced-motion:reduce){.stripes span{animation:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="inner">
+    <nav aria-label="Main">
+      <a class="mark" href="#top">Chetan A. Dasari</a>
+      <ul class="clean">
+        <li><a href="#cases">Case studies</a></li>
+        <li><a href="#work">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="status"><i></i>Open to Full Stack and Frontend roles</div>
+    <h1>Chetan Aditya <em>Dasari</em></h1>
+    <p class="role">Full Stack Engineer who learns fast and ships to production.</p>
+    <p class="lede">I build MyLighting, Signify's global B2B lighting platform with about 100,000 registered users. SAP UI5 and JavaScript on the front, Java, Spring Boot and Node.js behind it.</p>
+    <div class="cta">
+      <a class="btn solid" href="#contact">Get in touch</a>
+      <a class="btn" href="https://github.com/ChetanAditya2902" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/chetan-aditya-dasari/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="spec">Hyderabad, India · IST (UTC+5:30) · 2+ years experience</p>
+  </div>
+</header>
+
+<div class="inner">
+  <div class="stats" role="list" aria-label="Highlights in numbers">
+    <div class="stat s1" role="listitem"><strong>€1.5M</strong><span>cost savings from the FLOS data migration</span></div>
+    <div class="stat s2" role="listitem"><strong>80%</strong><span>faster releases, 2 hours down to 20–30 min</span></div>
+    <div class="stat s3" role="listitem"><strong>~70%</strong><span>fewer network round-trips after API batching</span></div>
+    <div class="stat s4" role="listitem"><strong>~2K</strong><span>daily users on the platform I build</span></div>
+  </div>
+
+  <section id="cases" aria-labelledby="cases-h">
+    <div class="head"><h2 id="cases-h">Case studies</h2><span class="label">How I worked through four problems at Signify</span></div>
+    <div class="cases">
+
+      <article class="cs k1" id="catalog">
+        <aside>
+          <span class="label">MyLighting · Frontend</span>
+          <h3>A catalog customers can find their way through</h3>
+          <p class="metric">Strong customer feedback</p>
+          <ul class="chips"><li>SAP UI5</li><li>JavaScript</li><li>REST APIs</li><li>i18n</li></ul>
+        </aside>
+        <div class="body">
+          <div><h4>The problem</h4>
+            <p>MyLighting's product pages had grown along with the catalog. B2B customers had trouble finding products, needed too many clicks to reach one, and often lost track of where they were in the category tree. The design also looked dated next to the rest of the platform.</p></div>
+          <div><h4>What I built</h4>
+            <p>As part of the redesign of the product detail page and catalog, I built the navigation:</p>
+            <ul>
+              <li><strong>Category and sub-category browsing</strong> driven by a category tree returned from the API, so the menu always matches the live catalog.</li>
+              <li><strong>A reusable breadcrumb component</strong> in SAP UI5, used across the catalog and product pages, so customers always see where they are and can jump back any number of levels in one click.</li>
+              <li><strong>URL-based navigation</strong>: the category path lives in the URL, so a customer can bookmark or share a category, and the browser's back button works as expected.</li>
+            </ul></div>
+          <div><h4>The hardest part</h4>
+            <p>Keeping the breadcrumb, the category listing and the URL in sync. When any one of them changed, the other two had to follow without a flicker or a stale state. Using the URL as the reference point that the breadcrumb and listing read from kept all three consistent.</p></div>
+          <div><h4>The result</h4>
+            <p>Customers and key users called the new catalog much easier to use than the old one, and my manager and stakeholders singled the work out for praise.</p></div>
+        </div>
+      </article>
+
+      <article class="cs k2" id="batching">
+        <aside>
+          <span class="label">MyLighting · Performance</span>
+          <h3>One request per page, not one per product</h3>
+          <p class="metric">~70% fewer round-trips</p>
+          <ul class="chips"><li>Java</li><li>Spring Boot</li><li>REST APIs</li><li>SAP UI5</li></ul>
+        </aside>
+        <div class="body">
+          <div><h4>The problem</h4>
+            <p>Every product on a page fetched its own data: assets, availability and marketing content each came from a separate call per product. A page with many products fired a long burst of requests, which made pages slow, caused timeouts and put avoidable load on the backend.</p></div>
+          <div><h4>What I built</h4>
+            <ul>
+              <li><strong>A new backend endpoint</strong> that accepts a list of product IDs and returns the data for all of them in one bulk payload.</li>
+              <li><strong>A frontend change</strong> so each page collects its product IDs and makes one request for the whole page instead of one per product.</li>
+              <li><strong>Lazy loading</strong> of components, so the page loads only what the customer is looking at.</li>
+            </ul></div>
+          <div><h4>The result</h4>
+            <p>Network round-trips dropped by about 70%. Pages felt clearly faster to users, timeouts and errors went down, and the backend handled less load.</p></div>
+        </div>
+      </article>
+
+      <article class="cs k3" id="flos">
+        <aside>
+          <span class="label">FLOS · Data migration</span>
+          <h3>Moving millions of records from Salesforce to SAP Cloud</h3>
+          <p class="metric">€1.5M saved</p>
+          <ul class="chips"><li>PostgreSQL</li><li>Python</li><li>ETL</li><li>SAP Cloud</li></ul>
+        </aside>
+        <div class="body">
+          <div><h4>The problem</h4>
+            <p>Signify was moving its master data from Salesforce to SAP Cloud for a worldwide rollout. Millions of records had to move with no data lost and no disruption to the business, on a tight go-live date. I joined as a trainee, and data migration was outside my core skills.</p></div>
+          <div><h4>What made it hard</h4>
+            <ul>
+              <li><strong>Mapping:</strong> Salesforce fields and code lists didn't line up one-to-one with SAP, so every mapping had to be worked out and checked.</li>
+              <li><strong>Data quality:</strong> duplicates, missing values and inconsistent records had to be found and fixed before they reached production.</li>
+              <li><strong>Delta loads:</strong> the source data kept changing during the migration, so changes after the main load had to be picked up and moved too.</li>
+              <li><strong>The deadline:</strong> the go-live date was fixed and the project ran under constant pressure.</li>
+            </ul></div>
+          <div><h4>What I did</h4>
+            <ul>
+              <li>Took ownership of master data migration and ran the end-to-end ETL with PostgreSQL, including code-list mappings and delta loads.</li>
+              <li>Wrote Python scripts to automate extraction, validation and schema mapping, cutting manual processing by about 50%.</li>
+              <li>Built automated validation and reconciliation checks to compare both systems, and ran root-cause analysis on every mismatch before go-live.</li>
+              <li>For the worldwide go-live, onboarded around 3,000 users and set up their roles and authorizations so everyone could work from day one.</li>
+              <li>Wrote the go-live runbooks for validation, rollback and troubleshooting, then led 6 weeks of hypercare after launch.</li>
+            </ul></div>
+          <div><h4>The result</h4>
+            <p>The project went live on time with zero production disruption and contributed to €1.5M in cost savings. It also earned me Signify's Digital Monthly Award in October 2025.</p></div>
+          <div class="lesson"><h4>What I learned</h4>
+            <p>Validate data early. The reconciliation checks caught problems weeks before go-live, when they were still cheap to fix. I now build checks like these into any work that moves or transforms data.</p></div>
+        </div>
+      </article>
+
+      <article class="cs k4" id="cicd">
+        <aside>
+          <span class="label">MyLighting · DevOps</span>
+          <h3>Releases in 20 minutes instead of 2 hours</h3>
+          <p class="metric">80% faster releases</p>
+          <ul class="chips"><li>Docker</li><li>Jenkins</li><li>Azure</li><li>CI/CD</li></ul>
+        </aside>
+        <div class="body">
+          <div><h4>The problem</h4>
+            <p>A release took about 2 hours, and most of that time went into setting up the build workspace on every run. Slow releases meant fewer, larger deployments and long waits for fixes to reach customers.</p></div>
+          <div><h4>What I did</h4>
+            <ul>
+              <li>Introduced workspace workflows, so the build environment is prepared once and reused instead of being set up from scratch on every run.</li>
+              <li>Switched the pipeline to pre-built artifacts, so each release deploys what was already built and tested.</li>
+            </ul></div>
+          <div><h4>The result</h4>
+            <p>Release time dropped from about 2 hours to 20–30 minutes. The team can ship fixes the same day, and regression suites in JUnit and Selenium give us confidence in each release.</p></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="head"><h2 id="work-h">Experience</h2><span class="label">2022 – present</span></div>
+
+    <article class="job">
+      <div class="when"><span class="label">08/2024 – Present</span><span class="pill">Current role</span></div>
+      <div>
+        <h3>Digital Technical Engineer</h3>
+        <p class="org">Signify Innovation Labs, Hyderabad</p>
+        <h4>MyLighting B2B Platform</h4>
+        <ul>
+          <li>Develop full-stack features with SAP UI5, JavaScript, Java, Spring Boot, Node.js and REST APIs, with i18n localization for every supported local language.</li>
+          <li>Built 5+ reusable SAP UI5 components and shared libraries, now used by 3 teams.</li>
+          <li>Cut release deployment time by <strong>80%</strong> by adding workspace workflows and pre-built artifacts to Docker, Jenkins and Azure pipelines.</li>
+          <li>Built JUnit and Selenium regression suites that reduced manual QA effort by ~40%.</li>
+          <li>Work with UI/UX designers on new screens, review teammates' code, and helped onboard a new joiner.</li>
+        </ul>
+        <h4>FLOS Data Migration · Salesforce to SAP Cloud</h4>
+        <ul>
+          <li>Delivered the end-to-end ETL migration with PostgreSQL, including code-list mappings and delta loads, contributing to <strong>€1.5M in cost savings</strong>.</li>
+          <li>Built automated validation and reconciliation checks, onboarded ~3,000 users worldwide with their roles and authorizations, and led 6 weeks of hypercare with zero production disruption.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when"><span class="label">01/2024 – 07/2024</span></div>
+      <div>
+        <h3>IT Technical Engineer Intern</h3>
+        <p class="org">Signify Innovation Labs</p>
+        <ul style="margin-top:14px">
+          <li>Automated PostgreSQL data extraction, validation and schema mapping with Python, cutting manual processing by ~50%.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="when"><span class="label">06/2022 – 12/2022</span></div>
+      <div>
+        <h3>Software Development Engineer Intern</h3>
+        <p class="org">NatWest</p>
+        <ul style="margin-top:14px">
+          <li>Built Java and Spring Boot trading-data reconciliation services with regression tests, reducing manual exception handling by ~40%.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="projects" aria-labelledby="proj-h">
+    <div class="head"><h2 id="proj-h">Projects</h2><span class="label">Personal and academic</span></div>
+    <div class="projects">
+      <article class="proj sp">
+        <div class="chequer" aria-hidden="true"></div>
+        <span class="label">2026 · Personal · In progress</span>
+        <h3>SportPulse</h3>
+        <div class="sports" aria-label="Sports covered"><span>F1</span><span>Cricket</span><span>Football</span></div>
+        <p>Live scores, stats and schedules for the sports I follow, pulled from a free sports API. Built with Next.js, TypeScript and Tailwind CSS, with a Spring Boot backend in development.</p>
+        <ul class="chips" aria-label="Tech used"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Spring Boot</li></ul>
+        <p class="note">Next up: deploying it on AWS.</p>
+        <div class="foot"><a href="https://github.com/ChetanAditya2902/SportPulse" target="_blank" rel="noopener">View the code on GitHub →</a></div>
+      </article>
+      <article class="proj tt">
+        <span class="label">2023 – 24 · B.Tech final year</span>
+        <h3>Timetable Generator</h3>
+        <p>A Python constraint-satisfaction engine that builds conflict-free academic timetables from faculty availability, room capacity and workload rules, with a JavaScript front end for CSV import and export.</p>
+        <ul class="chips" aria-label="Tech used"><li>Python</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="head"><h2 id="skills-h">Skills</h2><span class="label">Used at work or in projects</span></div>
+    <div class="skills">
+      <div class="sk"><h3><i style="background:var(--coral)"></i>Frontend</h3><ul class="chips"><li>SAP UI5</li><li>SAP Fiori</li><li>JavaScript (ES6+)</li><li>HTML5</li><li>CSS3</li><li>i18n</li><li>React</li><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li></ul></div>
+      <div class="sk"><h3><i style="background:var(--blue)"></i>Backend</h3><ul class="chips"><li>Java</li><li>Spring Boot</li><li>Node.js</li><li>REST APIs</li><li>OData</li><li>Python</li></ul></div>
+      <div class="sk"><h3><i style="background:var(--amber)"></i>Data</h3><ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>ETL and migration</li></ul></div>
+      <div class="sk"><h3><i style="background:var(--mint)"></i>DevOps and cloud</h3><ul class="chips"><li>SAP BTP</li><li>Azure</li><li>Docker</li><li>Jenkins</li><li>CI/CD</li><li>Git</li></ul></div>
+      <div class="sk"><h3><i style="background:var(--violet)"></i>Testing</h3><ul class="chips"><li>JUnit</li><li>Selenium</li><li>UAT</li></ul></div>
+      <div class="sk"><h3><i style="background:var(--ink)"></i>Currently learning</h3><ul class="chips"><li>AWS</li></ul></div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="head"><h2 id="about-h">About me</h2><span class="label">Fast learner</span></div>
+    <div class="about">
+      <div class="story">
+        <p>I joined the FLOS project as a trainee and took ownership of master data migration, a domain outside my core skills. The project went live on time, and I moved to the MyLighting team as a frontend developer, where I made my own ramp-up plan to learn SAP UI5.</p>
+        <p>That's how I like to work: pick up what the job needs quickly, then build it properly. Today I work across the stack, from SAP UI5 screens to Spring Boot and Node.js services and the pipelines that ship them.</p>
+        <div>
+          <p class="label" style="color:var(--muted);margin-bottom:8px">Off the clock</p>
+          <div class="off"><span>Formula 1</span><span>Cricket</span></div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="card award">
+          <span class="label">October 2025 · Signify Innovation Labs</span>
+          <h3>Digital Monthly Award</h3>
+          <p>For taking ownership of master data migration on FLOS and helping drive an on-time go-live.</p>
+        </div>
+        <div class="card edu">
+          <span class="label" style="color:var(--muted)">2020 – 2024 · Kollam</span>
+          <h3>B.Tech, Computer Science and Engineering</h3>
+          <p style="color:var(--muted)">Amrita School of Engineering · CGPA 8.3</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="inner">
+    <span class="label" style="opacity:.7">Contact</span>
+    <h2 id="contact-h" style="margin-top:12px">Hiring for a full stack or <em>frontend</em> role?</h2>
+    <div class="mailrow">
+      <span class="mail" id="email">chetanaditya.2110@gmail.com</span>
+      <button class="btn solid" id="copyBtn" type="button">Copy email</button>
+    </div>
+    <p id="copyStatus" aria-live="polite"></p>
+    <div class="cta">
+      <a class="btn" href="https://www.linkedin.com/in/chetan-aditya-dasari/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/ChetanAditya2902" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <footer><span>Chetan Aditya Dasari · Hyderabad</span><span>Full Stack Engineer</span></footer>
+  </div>
+</section>
+
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'),status=document.getElementById('copyStatus'),email=document.getElementById('email');
+  function selectEmail(){var r=document.createRange();r.selectNodeContents(email);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}
+  function fallback(){selectEmail();status.textContent='Email selected. Press Ctrl+C or Cmd+C to copy.';}
+  btn.addEventListener('click',function(){
+    var text=email.textContent.trim();
+    try{navigator.clipboard.writeText(text).then(function(){status.textContent='Email copied.';},fallback);}catch(e){fallback();}
+  });
+})();
+</script>
+</body>
+</html>
