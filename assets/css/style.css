@@ -322,6 +322,9 @@ a.stat:hover { transform: translateY(-2px); border-color: var(--accent); }
 .info h3 { font-size: 18px; font-weight: 700; margin-top: 4px; }
 .info p { color: var(--muted); font-size: 15px; }
 .info.award { background: var(--accent-soft); border-color: transparent; }
+a.info.pub { text-decoration: none; transition: border-color .15s ease, transform .15s ease; }
+a.info.pub:hover { border-color: var(--accent); transform: translateY(-2px); }
+.info .more { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--accent); }
 @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
 
 /* ---------- Contact ---------- */
